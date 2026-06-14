@@ -118,23 +118,18 @@ function neonDash() {
   });
 
   let c = 14;
-  b.spike(c); c += 8;
-  b.spike(c); c += 7;
-  b.spike(c); b.spike(c + 3); c += 11;     // two singles
-  b.spike(c); b.spike(c + 1); c += 9;      // double
-  // small platform to hop onto
-  b.stack(c, 0, 1); b.block(c + 1, 0); c += 5;
-  b.spike(c); c += 7;
-  b.pad(c); c += 6;                          // launch pad over a gap of spikes
-  b.spikeRun(c, 2); c += 8;
-  b.spike(c); b.spike(c + 4); c += 10;
-  // stair up and down
-  b.stack(c, 0, 1); b.stack(c + 2, 0, 2); b.stack(c + 4, 0, 1); c += 9;
-  b.spike(c); b.spike(c + 1); c += 9;
-  b.spike(c); c += 6;
-  b.pad(c); c += 7;
-  b.spikeRun(c, 3); c += 12;
-  b.spike(c); b.spike(c + 3); b.spike(c + 6); c += 12;
+  b.spike(c); c += 9;
+  b.spike(c); c += 9;
+  b.spike(c); b.spike(c + 1); c += 11;       // cluster of 2 (one jump)
+  b.spike(c); c += 9;
+  b.pad(c); c += 14;                          // launch pad, big air, clear landing
+  b.spike(c); b.spike(c + 1); b.spike(c + 2); c += 12; // cluster of 3
+  b.spike(c); c += 9;
+  b.spike(c); c += 9;
+  b.pad(c); c += 14;
+  b.spike(c); b.spike(c + 1); c += 11;
+  b.spike(c); c += 9;
+  b.spike(c); c += 10;
 
   return b.build();
 }
@@ -161,27 +156,26 @@ function gravityWell() {
   });
 
   let c = 14;
-  b.spike(c); b.spike(c + 1); c += 8;
-  b.pad(c); c += 5;
-  b.orb(c, 3); c += 6;                       // bounce off a ring
-  b.spikeRun(c, 2); c += 9;
-  // gravity flip section: spikes now on the ceiling, fly upside down
-  b.flipGrav(c); c += 4;
-  b.cspike(c); b.cspike(c + 1); c += 8;
-  b.cspike(c); c += 6;
-  b.cspike(c); b.cspike(c + 3); c += 10;
-  b.flipGrav(c); c += 5;                      // flip back to normal
-  b.spike(c); b.spike(c + 1); c += 9;
-  b.orb(c, 3); c += 4;
-  b.orb(c, 4); c += 7;                        // double ring chain
-  b.spikeRun(c, 3); c += 11;
-  b.stack(c, 0, 2); b.spike(c + 2); c += 7;
-  b.flipGrav(c); c += 4;
-  b.cspike(c); b.cspike(c + 2); b.cspike(c + 4); c += 10;
-  b.flipGrav(c); c += 5;
-  b.pad(c); c += 5;
-  b.spikeRun(c, 2); c += 8;
-  b.spike(c); b.spike(c + 3); c += 12;
+  b.spike(c); c += 9;
+  b.spike(c); b.spike(c + 1); c += 11;
+  b.pad(c); c += 14;
+  b.orb(c, 3); c += 9;                        // open-air ring (optional bounce)
+  b.spike(c); c += 10;
+  // gravity flip section: run along the ceiling, dodge ceiling spikes
+  b.flipGrav(c); c += 9;                      // runway to settle on ceiling
+  b.cspike(c); c += 9;
+  b.cspike(c); b.cspike(c + 1); c += 11;
+  b.cspike(c); c += 9;
+  b.flipGrav(c); c += 10;                     // flip back, runway to settle
+  b.spike(c); c += 9;
+  b.spike(c); b.spike(c + 1); c += 11;
+  b.pad(c); c += 14;
+  b.flipGrav(c); c += 9;
+  b.cspike(c); c += 9;
+  b.cspike(c); c += 9;
+  b.flipGrav(c); c += 10;
+  b.spike(c); c += 9;
+  b.spike(c); b.spike(c + 1); c += 11;
 
   return b.build();
 }
@@ -209,26 +203,28 @@ function stardustCruiser() {
 
   let c = 12;
   // brief cube intro then ship
-  b.spike(c); c += 6;
-  b.toShip(c); c += 4;
+  b.spike(c); c += 8;
+  b.toShip(c); c += 8;                        // runway after portal
 
-  // corridor: alternating floor stacks and ceiling blocks make a slalom
-  b.stack(c, 0, 3); b.cblock(c + 4, 0, 3); c += 9;
-  b.cspike(c, 1); b.spike(c + 3); c += 8;
-  b.stack(c, 0, 4); b.cblock(c + 5, 0, 2); c += 10;
-  b.speed(c, 1.25); c += 2;
-  b.cspike(c, 1); b.cspike(c + 1, 1); b.spike(c + 4); b.spike(c + 5); c += 11;
-  b.stack(c, 0, 2); b.cblock(c + 3, 0, 4); b.stack(c + 6, 0, 3); c += 11;
-  b.spike(c); b.cspike(c + 2, 1); b.spike(c + 4); c += 10;
-  b.speed(c, 1.0); c += 2;
-  b.cblock(c, 0, 3); b.stack(c + 4, 0, 3); c += 10;
-  b.cspike(c, 1); b.spike(c + 2); b.cspike(c + 4, 1); c += 10;
-  b.stack(c, 0, 2); b.cblock(c + 4, 0, 2); c += 9;
+  // gentle slalom: alternating floor / ceiling pillars, wide openings
+  b.stack(c, 0, 3); c += 8;
+  b.cblock(c, 0, 3); c += 8;
+  b.stack(c, 0, 3); c += 8;
+  b.cblock(c, 0, 3); c += 8;
+  b.spike(c); c += 8;                         // low floor spike (stay mid/high)
+  b.speed(c, 1.15); c += 4;
+  b.cblock(c, 0, 3); c += 8;
+  b.stack(c, 0, 3); c += 8;
+  b.cspike(c, 0); c += 8;                     // ceiling spike (stay low)
+  b.cblock(c, 0, 2); c += 8;
+  b.stack(c, 0, 2); c += 8;
+  b.speed(c, 1.0); c += 4;
   // back to cube for a finish flourish
-  b.toCube(c); c += 4;
-  b.spike(c); b.spike(c + 1); c += 8;
-  b.pad(c); c += 6;
-  b.spikeRun(c, 2); c += 10;
+  b.toCube(c); c += 8;                        // runway
+  b.spike(c); c += 9;
+  b.spike(c); b.spike(c + 1); c += 11;
+  b.pad(c); c += 14;
+  b.spike(c); c += 9;
 
   return b.build();
 }
@@ -255,30 +251,32 @@ function finalMix() {
   });
 
   let c = 12;
-  b.spike(c); b.spike(c + 1); c += 7;
-  b.orb(c, 3); c += 5;
-  b.pad(c); c += 5;
-  b.spikeRun(c, 2); c += 8;
-  b.flipGrav(c); c += 4;
-  b.cspike(c); b.cspike(c + 2); c += 8;
-  b.cspike(c); b.cspike(c + 1); c += 8;
-  b.flipGrav(c); c += 4;
-  b.toShip(c); c += 4;
-  b.speed(c, 1.2); c += 2;
-  b.stack(c, 0, 3); b.cblock(c + 4, 0, 3); c += 9;
-  b.cspike(c, 1); b.spike(c + 3); c += 8;
-  b.stack(c, 0, 4); b.cblock(c + 5, 0, 3); c += 11;
-  b.cspike(c, 1); b.spike(c + 3); b.cspike(c + 5, 1); c += 11;
-  b.speed(c, 1.0); c += 2;
-  b.toCube(c); c += 4;
-  b.spike(c); b.spike(c + 3); c += 9;
-  b.pad(c); c += 5;
-  b.orb(c, 3); c += 4;
-  b.orb(c, 4); c += 6;
-  b.flipGrav(c); c += 4;
-  b.cspike(c); b.cspike(c + 2); b.cspike(c + 4); c += 10;
-  b.flipGrav(c); c += 5;
-  b.spikeRun(c, 3); c += 12;
+  b.spike(c); c += 9;
+  b.spike(c); b.spike(c + 1); c += 11;
+  b.pad(c); c += 14;
+  b.spike(c); c += 9;
+  // gravity flip stretch
+  b.flipGrav(c); c += 9;
+  b.cspike(c); c += 9;
+  b.cspike(c); b.cspike(c + 1); c += 11;
+  b.flipGrav(c); c += 10;
+  b.spike(c); c += 9;
+  // ship stretch with a speed kick
+  b.toShip(c); c += 8;
+  b.stack(c, 0, 3); c += 8;
+  b.cblock(c, 0, 3); c += 8;
+  b.speed(c, 1.15); c += 4;
+  b.stack(c, 0, 3); c += 8;
+  b.cblock(c, 0, 3); c += 8;
+  b.cspike(c, 0); c += 8;
+  b.speed(c, 1.0); c += 4;
+  // cube finish
+  b.toCube(c); c += 8;
+  b.spike(c); c += 9;
+  b.spike(c); b.spike(c + 1); c += 11;
+  b.pad(c); c += 14;
+  b.spike(c); b.spike(c + 1); b.spike(c + 2); c += 12;
+  b.spike(c); c += 9;
 
   return b.build();
 }

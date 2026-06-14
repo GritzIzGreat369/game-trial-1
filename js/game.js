@@ -538,8 +538,6 @@ class Game {
 
   _drawPad(g, sx, o) {
     g.save();
-    g.shadowColor = "#ffe24a";
-    g.shadowBlur = 16;
     g.fillStyle = "#ffe24a";
     g.fillRect(sx, o.y + o.h - 8, o.w, 8);
     g.fillStyle = "#fff6b0";
@@ -556,8 +554,10 @@ class Game {
     const cx = sx + o.w / 2, cy = o.y + o.h / 2;
     const pulse = 1 + Math.sin(this.bgOffset * 0.08) * 0.12;
     g.save();
-    g.shadowColor = "#ffe24a";
-    g.shadowBlur = 14;
+    g.fillStyle = "rgba(255,226,74,0.18)";
+    g.beginPath();
+    g.arc(cx, cy, (o.w / 2) * pulse, 0, Math.PI * 2);
+    g.fill();
     g.strokeStyle = "#ffe24a";
     g.lineWidth = 5;
     g.beginPath();
@@ -574,8 +574,6 @@ class Game {
     g.save();
     g.globalAlpha = 0.85;
     g.fillStyle = color;
-    g.shadowColor = color;
-    g.shadowBlur = 20;
     // two pillars
     g.fillRect(sx, o.y, 8, o.h);
     g.fillRect(sx + o.w - 8, o.y, 8, o.h);
@@ -611,10 +609,13 @@ class Game {
     g.save();
     g.translate(cx, cy);
     g.rotate(p.rot);
-    g.shadowColor = lv.theme.player;
-    g.shadowBlur = 18;
 
     const s = PLAYER_SIZE;
+    // cheap glow halo (no shadowBlur — keeps it smooth)
+    g.fillStyle = lv.theme.player;
+    g.globalAlpha = 0.18;
+    g.fillRect(-s / 2 - 5, -s / 2 - 5, s + 10, s + 10);
+    g.globalAlpha = 1;
     if (p.mode === MODE.SHIP) {
       // little ship: rounded body
       g.fillStyle = lv.theme.player;
