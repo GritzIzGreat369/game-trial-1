@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Geometry Dash Clone</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- HUD shown while playing -->
+    <div id="hud" class="hidden">
+      <div id="hud-top">
+        <div id="attempts">Attempt 1</div>
+        <div id="progress-wrap">
+          <div id="progress-bar"></div>
+          <div id="progress-text">0%</div>
+        </div>
+        <div id="best">Best 0%</div>
+      </div>
+    </div>
+
+    <!-- Main menu -->
+    <div id="menu" class="overlay">
+      <h1 class="title">GEOMETRY <span>DASH</span></h1>
+      <p class="subtitle">a clone with unique levels</p>
+      <button class="btn primary" id="btn-play">PLAY</button>
+      <button class="btn" id="btn-howto">HOW TO PLAY</button>
+      <div id="howto" class="hidden card">
+        <h3>How to play</h3>
+        <ul>
+          <li><b>Jump / Fly:</b> Space, ↑, W, or click / tap</li>
+          <li><b>Pause:</b> Esc or P &nbsp; • &nbsp; <b>Restart:</b> R</li>
+          <li>Avoid spikes. Land on blocks. Hit yellow pads &amp; rings to launch.</li>
+          <li>Portals switch modes: <span class="tag cube">CUBE</span> <span class="tag ship">SHIP</span> <span class="tag grav">GRAVITY</span></li>
+        </ul>
+      </div>
+      <div class="credit">Built by Devin</div>
+    </div>
+
+    <!-- Level select -->
+    <div id="levelselect" class="overlay hidden">
+      <h2 class="title small">SELECT LEVEL</h2>
+      <div id="level-grid"></div>
+      <button class="btn" id="btn-back-menu">← BACK</button>
+    </div>
+
+    <!-- Pause -->
+    <div id="pause" class="overlay hidden">
+      <h2 class="title small">PAUSED</h2>
+      <button class="btn primary" id="btn-resume">RESUME</button>
+      <button class="btn" id="btn-restart">RESTART</button>
+      <button class="btn" id="btn-quit">QUIT TO LEVELS</button>
+    </div>
+
+    <!-- Win -->
+    <div id="win" class="overlay hidden">
+      <h2 class="title small">LEVEL COMPLETE!</h2>
+      <p id="win-stats" class="subtitle"></p>
+      <button class="btn primary" id="btn-next">NEXT LEVEL</button>
+      <button class="btn" id="btn-replay">REPLAY</button>
+      <button class="btn" id="btn-win-levels">LEVELS</button>
+    </div>
+
+    <button id="mute-btn" title="Mute">🔊</button>
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
